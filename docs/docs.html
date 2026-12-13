@@ -147,12 +147,25 @@
         <thead><tr><th>Key</th><th>Unlocks</th><th>Get one at</th></tr></thead>
         <tbody>
           <tr><td><strong>ElevenLabs</strong></td><td>ElevenLabs voices</td><td><a href="https://elevenlabs.io/app/settings/api-keys" rel="noopener">elevenlabs.io</a></td></tr>
-          <tr><td><strong>Google Gemini</strong></td><td>Azeroth Guide lookups and combat log write-ups</td><td><a href="https://aistudio.google.com/apikey" rel="noopener">Google AI Studio</a></td></tr>
+          <tr><td><strong>AI provider</strong></td><td>Azeroth Guide lookups and combat log write-ups</td><td>See below</td></tr>
         </tbody>
       </table></div>
-      <p>To add a key, click the tray or menu bar icon and choose <strong>Set ElevenLabs API Key…</strong> or <strong>Set Gemini API Key…</strong>, or paste it in the dashboard under <strong>Controls, Vault &amp; Cache</strong>.</p>
+      <h3>Choosing an AI provider</h3>
+      <p>Azeroth Guide and the combat log review work with whichever AI you prefer. Pick one in the dashboard's <strong>AI Provider</strong> card under <strong>Controls, Vault &amp; Cache</strong>. Gemini is the default.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Provider</th><th>Key</th><th>Get one at</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Google Gemini</strong></td><td>Your own</td><td><a href="https://aistudio.google.com/apikey" rel="noopener">Google AI Studio</a></td></tr>
+          <tr><td><strong>OpenAI</strong></td><td>Your own</td><td><a href="https://platform.openai.com/api-keys" rel="noopener">platform.openai.com</a></td></tr>
+          <tr><td><strong>Claude</strong> (Anthropic)</td><td>Your own</td><td><a href="https://console.anthropic.com/" rel="noopener">Claude Console</a></td></tr>
+          <tr><td><strong>Ollama</strong></td><td>None, free</td><td>Runs on your own PC. Install it from <a href="https://ollama.com" rel="noopener">ollama.com</a> and run <code>ollama pull</code> with a model name.</td></tr>
+          <tr><td><strong>Custom</strong></td><td>Depends</td><td>Any OpenAI-compatible endpoint, such as OpenRouter, LM Studio or Groq. Enter its URL and, if it needs one, a key.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Entering keys</h3>
+      <p>Paste keys in the dashboard under <strong>Controls, Vault &amp; Cache</strong>, or click the tray or menu bar icon and choose <strong>Set ElevenLabs API Key…</strong> or <strong>Set AI Provider API Key…</strong>.</p>
       <figure class="shot" data-shot="keys-vault.png">
-        <img src="img/keys-vault.png" alt="Dashboard vault section with ElevenLabs and Gemini key fields">
+        <img src="img/keys-vault.png" alt="Dashboard Controls tab with the AI Provider card and key fields">
         <figcaption>Keys go straight into your system's secure store.</figcaption>
       </figure>
       <div class="callout"><p>Lines you've already heard are cached on disk, so replaying a quest doesn't use ElevenLabs credits again.</p></div>
@@ -185,7 +198,7 @@
 
     <section id="guide">
       <h2 class="serif">Azeroth Guide lookups</h2>
-      <p>Ask any World of Warcraft question from chat and hear the answer. This needs a <a href="#keys">Gemini key</a>.</p>
+      <p>Ask any World of Warcraft question from chat and hear the answer. This needs an <a href="#keys">AI provider</a>: a key for Gemini, OpenAI or Claude, or a free local Ollama model.</p>
       <p>Type <code>/qvb lookup</code> followed by your question, for example <code>/qvb lookup where do I learn cooking?</code>. You can also left-click the minimap button, which opens chat with the command ready.</p>
       <p>Your zone, faction, level and game version are sent along, so Classic players get Classic answers. If the app guesses your game version wrong, set it with <code>/qvb edition classic</code>, <code>retail</code>, <code>forever</code> or <code>auto</code>.</p>
       <figure class="shot" data-shot="guide-conversation.png">
@@ -216,7 +229,7 @@
         <li><strong>Start recording</strong> before the pull: <kbd>Ctrl</kbd>-click the minimap button or type <code>/qvb rec</code>. A red dot on the button shows it's recording.</li>
         <li><strong>Fight.</strong> When you're done, stop the same way. To record every fight automatically, use <code>/qvb rec auto</code>.</li>
         <li><strong>Review it</strong> in the dashboard's <strong>Combat Logs</strong> tab. You'll see damage, healing, overhealing, interrupts, dispels, top abilities and a recap of each death.</li>
-        <li>Choose <strong>Analyze Fight</strong> for a written review with suggestions. This step needs a <a href="#keys">Gemini key</a>.</li>
+        <li>Choose <strong>Analyze Fight</strong> for a written review with suggestions. This step needs an <a href="#keys">AI provider</a>.</li>
       </ol>
       <figure class="shot" data-shot="combat-logs.png">
         <img src="img/combat-logs.png" alt="Combat Logs tab with an encounter summary and analysis">
@@ -253,7 +266,7 @@
         <li><strong>Pause Listening</strong> and <strong>Stop Speaking Now</strong></li>
         <li><strong>Test Voice</strong> to hear a sample quest</li>
         <li><strong>Show Overlay</strong> and <strong>Lock Overlay</strong></li>
-        <li>Set your ElevenLabs and Gemini keys</li>
+        <li>Set your ElevenLabs and AI provider keys</li>
         <li>Export or import the voice cache, and open the data folder</li>
         <li><strong>Quit Quest Voice</strong></li>
       </ul>
@@ -319,7 +332,7 @@
       <h2 class="serif">Your data and keys</h2>
       <ul>
         <li>API keys are stored in <strong>Keychain</strong> on macOS or <strong>Credential Manager</strong> on Windows, never in a plain text file, and are sent only to the service they belong to.</li>
-        <li>Quest text goes to ElevenLabs only when ElevenLabs is your voice engine. Questions and fight summaries go to Google only when you use Azeroth Guide or Analyze Fight.</li>
+        <li>Quest text goes to ElevenLabs only when ElevenLabs is your voice engine. Questions and fight summaries go to the AI provider you picked only when you use Azeroth Guide or Analyze Fight. With Ollama they never leave your computer.</li>
         <li>Audio, history and settings stay on your computer. Use <strong>Open Data &amp; Config Folder</strong> in the tray menu to see them.</li>
         <li>The addon never reads game memory. It draws a thin strip of pixels at the top of the screen, and the app reads that strip.</li>
       </ul>
@@ -346,7 +359,7 @@
       <h3>ElevenLabs stopped working</h3>
       <p>Check that your key is set and that you have credits left. Meanwhile, switch to Local voices from the tray menu.</p>
       <h3>Lookups are silent</h3>
-      <p>Add a Gemini key from the tray menu, then try again. The Activity &amp; Debug tab shows the error if it still fails.</p>
+      <p>Check the AI Provider card under Controls: pick a provider and add its key, or make sure Ollama is running if you chose it. Then try again. The Activity &amp; Debug tab shows the error if it still fails.</p>
       <h3>Still stuck?</h3>
       <p>In Activity &amp; Debug, choose <strong>Copy Logs</strong> and include them when you ask for help.</p>
     </section>
@@ -358,7 +371,7 @@
       <a class="brand" href="index.html"><span>WoW <b>AI</b>tlas</span></a>
       <span><a href="docs.html">User guide</a> · Free to use · Bring your own keys</span>
     </div>
-    <p>WoW AItlas is an independent fan project. It is not affiliated with, endorsed by or sponsored by Blizzard Entertainment. World of Warcraft and Warcraft are trademarks or registered trademarks of Blizzard Entertainment, Inc. ElevenLabs and Google Gemini are trademarks of their respective owners.</p>
+    <p>WoW AItlas is an independent fan project. It is not affiliated with, endorsed by or sponsored by Blizzard Entertainment. World of Warcraft and Warcraft are trademarks or registered trademarks of Blizzard Entertainment, Inc. ElevenLabs, Gemini, OpenAI, Claude and Ollama are trademarks of their respective owners.</p>
   </div>
 </footer>
 

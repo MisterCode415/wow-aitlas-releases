@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WoW AItlas user guide</title>
+<meta name="description" content="How to install and use WoW AItlas: narration, voices, API keys, Azeroth Guide lookups, the overlay and combat log review.">
+<meta property="og:title" content="WoW AItlas">
+<meta property="og:description" content="Hear every quest. Ask anything from chat. Review your fights. Free, with your own API keys.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0f17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230d0f17' stroke='%23e8b85c' stroke-width='4'/%3E%3Cpath d='M20 40 L32 18 L44 40 M25 32 H39' fill='none' stroke='%23e8b85c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#e8b85c" stroke-width="4"/><path d="M20 40 L32 18 L44 40 M25 32 H39" fill="none" stroke="#e8b85c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>WoW <b>AI</b>tlas</span>
+    </a>
+    <ul>
+      <li><a href="index.html#features">Features</a></li>
+      <li><a href="index.html#how">How it works</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="docs.html">Guide</a></li>
+      <li><a class="btn btn-primary btn-sm" href="index.html#download">Download</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap docs-layout">
+  <nav class="toc" aria-label="On this page">
+    <strong>User guide</strong>
+    <ol>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#first-launch">First launch</a></li>
+      <li><a href="#check">Check it works</a></li>
+      <li><a href="#voices">Choose a voice</a></li>
+      <li><a href="#keys">Add API keys</a></li>
+      <li><a href="#narration">Narration modes</a></li>
+      <li><a href="#guide">Azeroth Guide lookups</a></li>
+      <li><a href="#overlay">Game overlay</a></li>
+      <li><a href="#combat">Combat log review</a></li>
+      <li><a href="#dashboard">The dashboard</a></li>
+      <li><a href="#tray">Tray and menu bar</a></li>
+      <li><a href="#minimap">Minimap button</a></li>
+      <li><a href="#commands">Chat commands</a></li>
+      <li><a href="#cache">Saving and sharing audio</a></li>
+      <li><a href="#privacy">Your data and keys</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+    </ol>
+  </nav>
+
+  <main class="doc">
+    <section>
+      <span class="eyebrow">User guide</span>
+      <h1 class="serif">Getting the most out of WoW AItlas</h1>
+      <p class="lede">Everything you need to install the app, give your quests a voice, ask questions from chat and review your fights. The app shows up on your computer as <strong>Quest Voice</strong>, and the in-game addon is called <strong>QuestVoiceBridge</strong>.</p>
+    </section>
+
+    <section id="install">
+      <h2 class="serif">Install</h2>
+      <p>Get the latest build from the <a href="index.html#download">download section</a>. You'll need Windows 10 or 11 (64-bit), or a Mac with Apple silicon (M1 or later). Any World of Warcraft client works: Retail, Classic Era and Anniversary, Cataclysm and Mists Classic, and 3.3.5a-based clients.</p>
+
+      <h3>Windows</h3>
+      <ol class="plain">
+        <li>Run <code>QuestVoice-Setup-windows-x64.exe</code>.</li>
+        <li>If Windows shows "Windows protected your PC", choose <strong>More info</strong>, then <strong>Run anyway</strong>. This appears because the app isn't code-signed yet.</li>
+        <li>Finish the installer. Quest Voice starts and its icon appears in the system tray, near the clock.</li>
+      </ol>
+      <p>Prefer not to install anything? Unzip <code>QuestVoice-windows-x64-portable.zip</code> anywhere and run <code>quest-voice.exe</code>.</p>
+      <figure class="shot" data-shot="install-windows-smartscreen.png">
+        <img src="img/install-windows-smartscreen.png" alt="Windows SmartScreen dialog with the Run anyway button">
+        <figcaption>SmartScreen on first run: choose More info, then Run anyway.</figcaption>
+      </figure>
+
+      <h3>macOS</h3>
+      <ol class="plain">
+        <li>Open <code>QuestVoice-macos-arm64.dmg</code> and drag <strong>Quest Voice</strong> into Applications.</li>
+        <li>Open it from Applications. If macOS says it can't be opened, go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down and choose <strong>Open Anyway</strong>.</li>
+        <li>The Quest Voice icon appears in your menu bar.</li>
+      </ol>
+      <figure class="shot" data-shot="install-macos-open-anyway.png">
+        <img src="img/install-macos-open-anyway.png" alt="macOS Privacy and Security settings with the Open Anyway button">
+        <figcaption>macOS Privacy &amp; Security: choose Open Anyway the first time.</figcaption>
+      </figure>
+      <div class="callout"><p>Play in <strong>Windowed</strong> or <strong>Windowed (Fullscreen)</strong> mode. The app needs to see the game window to pick up what the addon sends.</p></div>
+    </section>
+
+    <section id="first-launch">
+      <h2 class="serif">First launch: Getting Started</h2>
+      <p>The first time you open the app, it opens a <strong>Getting Started</strong> page in your browser. It walks you through three things:</p>
+      <ol class="plain">
+        <li><strong>Install the addon.</strong> Choose <strong>Install Automatically</strong> and the app finds your WoW folders. If your game lives somewhere unusual, use <strong>Choose WoW Folder…</strong>.</li>
+        <li><strong>Download the free voices.</strong> Choose <strong>Download Free Voices</strong>. This is a one-time download of a few hundred megabytes, and afterwards these voices work with no internet and no account.</li>
+        <li><strong>Allow screen recording (Mac only).</strong> Choose <strong>Grant Permission</strong>, then switch on Quest Voice under <strong>Screen &amp; System Audio Recording</strong>. The app only looks at a tiny strip at the top of the game window.</li>
+      </ol>
+      <figure class="shot" data-shot="getting-started.png">
+        <img src="img/getting-started.png" alt="The Getting Started page with addon install, voice download and permission steps">
+        <figcaption>The Getting Started page. Once every step is done, opening the app again just opens the dashboard.</figcaption>
+      </figure>
+      <p>If WoW was already running, type <code>/reload</code> in game so the new addon loads.</p>
+    </section>
+
+    <section id="check">
+      <h2 class="serif">Check it works</h2>
+      <p>Log in to a character and type <code>/qvb test</code> in chat. You should hear a sample quest read aloud within a second or two. Then open any quest giver and listen.</p>
+      <figure class="shot small" data-shot="check-qvb-test.png">
+        <img src="img/check-qvb-test.png" alt="Chat window after typing /qvb test">
+        <figcaption>Typing <code>/qvb test</code> sends a sample quest to the app.</figcaption>
+      </figure>
+      <p>Nothing? Jump to <a href="#troubleshooting">Troubleshooting</a>.</p>
+    </section>
+
+    <section id="voices">
+      <h2 class="serif">Choose a voice</h2>
+      <p>There are three voice engines. Switch between them any time from the tray or menu bar icon, or from the dashboard.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Engine</th><th>Cost</th><th>Good for</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Local voices</strong> (Kokoro)</td><td>Free</td><td>The default. Natural voices that run on your own computer, offline, once downloaded.</td></tr>
+          <tr><td><strong>ElevenLabs</strong></td><td>Your ElevenLabs plan</td><td>The most expressive voices. Needs your own <a href="#keys">ElevenLabs key</a>.</td></tr>
+          <tr><td><strong>System voice</strong></td><td>Free</td><td>Your computer's built-in voice. Plain, but needs no download at all.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Every NPC gets a voice that suits their model, race and sex, and keeps it. Meet the same character again and they sound the same.</p>
+      <h3>When a voice can't be used</h3>
+      <ul>
+        <li>If you pick Local voices before downloading them, the app uses the System voice until you do.</li>
+        <li>If ElevenLabs fails, for example because your key is wrong or your credits ran out, the app doesn't switch engines by itself. Switch to Local voices from the tray or dashboard and keep playing.</li>
+      </ul>
+      <h3>ElevenLabs model</h3>
+      <p>Under <strong>Controls → ElevenLabs Model</strong> in the dashboard you can pick <strong>v4 Turbo</strong> (default, more expressive) or <strong>Flash v2.5</strong>. Both cost the same per character. Each keeps its own cache, so you can compare them on the same quest.</p>
+      <figure class="shot" data-shot="voices-provider.png">
+        <img src="img/voices-provider.png" alt="Dashboard Controls tab with the voice provider choices">
+        <figcaption>Picking a voice engine in the dashboard.</figcaption>
+      </figure>
+    </section>
+
+    <section id="keys">
+      <h2 class="serif">Add API keys</h2>
+      <p>WoW AItlas is free. Two optional features use accounts of your own, and you pay those providers directly for what you use:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Key</th><th>Unlocks</th><th>Get one at</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ElevenLabs</strong></td><td>ElevenLabs voices</td><td><a href="https://elevenlabs.io/app/settings/api-keys" rel="noopener">elevenlabs.io</a></td></tr>
+          <tr><td><strong>Google Gemini</strong></td><td>Azeroth Guide lookups and combat log write-ups</td><td><a href="https://aistudio.google.com/apikey" rel="noopener">Google AI Studio</a></td></tr>
+        </tbody>
+      </table></div>
+      <p>To add a key, click the tray or menu bar icon and choose <strong>Set ElevenLabs API Key…</strong> or <strong>Set Gemini API Key…</strong>, or paste it in the dashboard under <strong>Controls, Vault &amp; Cache</strong>.</p>
+      <figure class="shot" data-shot="keys-vault.png">
+        <img src="img/keys-vault.png" alt="Dashboard vault section with ElevenLabs and Gemini key fields">
+        <figcaption>Keys go straight into your system's secure store.</figcaption>
+      </figure>
+      <div class="callout"><p>Lines you've already heard are cached on disk, so replaying a quest doesn't use ElevenLabs credits again.</p></div>
+    </section>
+
+    <section id="narration">
+      <h2 class="serif">Narration modes</h2>
+      <p>A small <strong>Voice</strong> button sits above the quest and gossip window. Left-click it to switch between modes, and right-click to turn narration off.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Mode</th><th>What you hear</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Lore</strong> (default)</td><td>The full quest text, for when you want the story.</td></tr>
+          <tr><td><strong>Quest</strong></td><td>Only the last paragraph, which is usually where to go and what to do.</td></tr>
+          <tr><td><strong>Off</strong></td><td>Nothing is read. Azeroth Guide lookups still work.</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="shot small" data-shot="narration-voice-button.png">
+        <img src="img/narration-voice-button.png" alt="The Voice button above a quest window">
+        <figcaption>The Voice button above the quest window.</figcaption>
+      </figure>
+      <p>You can also choose what gets read:</p>
+      <ul>
+        <li><code>/qvb gossip</code> turns NPC gossip reading on or off.</li>
+        <li><code>/qvb greeting</code> turns quest greetings on or off.</li>
+        <li><code>/qvb objectives</code> adds or removes the objectives summary.</li>
+        <li><code>/qvb autostop</code> controls whether speech stops when you close the quest window.</li>
+        <li><code>/qvb stop</code> (or right-click the minimap button) stops speech right away.</li>
+      </ul>
+    </section>
+
+    <section id="guide">
+      <h2 class="serif">Azeroth Guide lookups</h2>
+      <p>Ask any World of Warcraft question from chat and hear the answer. This needs a <a href="#keys">Gemini key</a>.</p>
+      <p>Type <code>/qvb lookup</code> followed by your question, for example <code>/qvb lookup where do I learn cooking?</code>. You can also left-click the minimap button, which opens chat with the command ready.</p>
+      <p>Your zone, faction, level and game version are sent along, so Classic players get Classic answers. If the app guesses your game version wrong, set it with <code>/qvb edition classic</code>, <code>retail</code>, <code>forever</code> or <code>auto</code>.</p>
+      <figure class="shot" data-shot="guide-conversation.png">
+        <img src="img/guide-conversation.png" alt="Azeroth Guide conversation in the dashboard">
+        <figcaption>Every question and answer is saved in the dashboard's Azeroth Guide tab, where you can replay or follow up.</figcaption>
+      </figure>
+      <p>The guide remembers the last few turns of a conversation, so follow-up questions like "and what level do I need?" work.</p>
+    </section>
+
+    <section id="overlay">
+      <h2 class="serif">Game overlay</h2>
+      <p>The overlay is a see-through window that floats over the game and shows the latest guide answer or the quest being read. It's still experimental.</p>
+      <ul>
+        <li>Turn it on with <strong>Show Overlay</strong> in the tray menu, <kbd>Alt</kbd>-click or middle-click the minimap button, or type <code>/qvb overlay</code>.</li>
+        <li>Make it more or less see-through with the <strong>α−</strong> and <strong>α+</strong> buttons or the slider.</li>
+        <li>Lock it with <code>/qvb overlay lock</code> or <strong>Lock Overlay</strong> in the tray menu so clicks pass through to the game.</li>
+      </ul>
+      <figure class="shot" data-shot="overlay-in-game.png">
+        <img src="img/overlay-in-game.png" alt="The translucent overlay showing an answer over the game">
+        <figcaption>The overlay over the game. WoW must be in windowed or windowed fullscreen mode.</figcaption>
+      </figure>
+    </section>
+
+    <section id="combat">
+      <h2 class="serif">Combat log review <span class="tag beta">Beta</span></h2>
+      <p>Record a fight, then get the numbers and a plain-language review of what happened.</p>
+      <ol class="plain">
+        <li><strong>Start recording</strong> before the pull: <kbd>Ctrl</kbd>-click the minimap button or type <code>/qvb rec</code>. A red dot on the button shows it's recording.</li>
+        <li><strong>Fight.</strong> When you're done, stop the same way. To record every fight automatically, use <code>/qvb rec auto</code>.</li>
+        <li><strong>Review it</strong> in the dashboard's <strong>Combat Logs</strong> tab. You'll see damage, healing, overhealing, interrupts, dispels, top abilities and a recap of each death.</li>
+        <li>Choose <strong>Analyze Fight</strong> for a written review with suggestions. This step needs a <a href="#keys">Gemini key</a>.</li>
+      </ol>
+      <figure class="shot" data-shot="combat-logs.png">
+        <img src="img/combat-logs.png" alt="Combat Logs tab with an encounter summary and analysis">
+        <figcaption>An encounter summary with the AI review underneath.</figcaption>
+      </figure>
+      <p>Want to try it before raiding? <strong>Simulate Boss Fight</strong> in the Combat Logs tab creates a sample encounter.</p>
+      <div class="callout"><p>Recording uses the game's own combat log file, the same one log-analysis sites use. Nothing is read from game memory.</p></div>
+    </section>
+
+    <section id="dashboard">
+      <h2 class="serif">The dashboard</h2>
+      <p>The dashboard opens in your browser. Open it from the tray or menu bar icon with <strong>Open Companion UI</strong>. It has these tabs:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tab</th><th>What's there</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Azeroth Guide</strong></td><td>Ask questions, browse and replay past conversations.</td></tr>
+          <tr><td><strong>Combat Logs</strong></td><td>Recorded encounters, their numbers and AI reviews.</td></tr>
+          <tr><td><strong>Controls, Vault &amp; Cache</strong></td><td>Voice engine, ElevenLabs model, volume and speed, API keys, overlay settings and the audio cache.</td></tr>
+          <tr><td><strong>Activity &amp; Debug</strong></td><td>A live log of what the app hears and says, plus <strong>Diagnose Bridge</strong> for troubleshooting.</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="shot" data-shot="dashboard-overview.png">
+        <img src="img/dashboard-overview.png" alt="The dashboard with its tabs">
+        <figcaption>The dashboard.</figcaption>
+      </figure>
+    </section>
+
+    <section id="tray">
+      <h2 class="serif">Tray and menu bar</h2>
+      <p>Click the Quest Voice icon in the Windows system tray or the Mac menu bar for quick controls:</p>
+      <ul>
+        <li>Open the dashboard</li>
+        <li>Switch between Local voices, ElevenLabs and System voice</li>
+        <li><strong>Pause Listening</strong> and <strong>Stop Speaking Now</strong></li>
+        <li><strong>Test Voice</strong> to hear a sample quest</li>
+        <li><strong>Show Overlay</strong> and <strong>Lock Overlay</strong></li>
+        <li>Set your ElevenLabs and Gemini keys</li>
+        <li>Export or import the voice cache, and open the data folder</li>
+        <li><strong>Quit Quest Voice</strong></li>
+      </ul>
+      <figure class="shot small" data-shot="tray-menu.png">
+        <img src="img/tray-menu.png" alt="The tray menu">
+        <figcaption>The tray menu on Windows. The Mac menu bar has the same items.</figcaption>
+      </figure>
+    </section>
+
+    <section id="minimap">
+      <h2 class="serif">Minimap button</h2>
+      <p>The book icon on the minimap ring gives you the most common actions without typing. Drag it to move it around the minimap, or hide it with <code>/qvb minimap</code>.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Click</th><th>Does</th></tr></thead>
+        <tbody>
+          <tr><td>Left-click</td><td>Ask Azeroth Guide a question</td></tr>
+          <tr><td>Right-click</td><td>Stop speaking</td></tr>
+          <tr><td><kbd>Shift</kbd>-click</td><td>Switch between Lore and Quest mode</td></tr>
+          <tr><td><kbd>Ctrl</kbd>-click</td><td>Start or stop recording an encounter</td></tr>
+          <tr><td><kbd>Alt</kbd>-click or middle-click</td><td>Show or hide the overlay</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="shot small" data-shot="minimap-button.png">
+        <img src="img/minimap-button.png" alt="The minimap button and its tooltip">
+        <figcaption>Hover the button to see these shortcuts in game.</figcaption>
+      </figure>
+    </section>
+
+    <section id="commands">
+      <h2 class="serif">Chat commands</h2>
+      <p>Every command starts with <code>/qvb</code> (or <code>/questvoice</code>). Type <code>/qvb</code> on its own to list them with your current settings.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>/qvb lookup &lt;question&gt;</code></td><td>Ask Azeroth Guide and hear the answer</td></tr>
+          <tr><td><code>/qvb test</code></td><td>Play a sample quest</td></tr>
+          <tr><td><code>/qvb stop</code></td><td>Stop speaking now</td></tr>
+          <tr><td><code>/qvb mode lore|quest|off</code></td><td>Choose the narration mode</td></tr>
+          <tr><td><code>/qvb on</code> / <code>off</code> / <code>toggle</code></td><td>Turn the addon on or off</td></tr>
+          <tr><td><code>/qvb overlay [show|hide|lock]</code></td><td>Control the overlay</td></tr>
+          <tr><td><code>/qvb rec</code> / <code>rec auto</code></td><td>Record an encounter, or record every fight</td></tr>
+          <tr><td><code>/qvb gossip</code></td><td>Read NPC gossip on or off</td></tr>
+          <tr><td><code>/qvb greeting</code></td><td>Read quest greetings on or off</td></tr>
+          <tr><td><code>/qvb objectives</code></td><td>Read the objectives summary on or off</td></tr>
+          <tr><td><code>/qvb autostop</code></td><td>Stop speech when the quest window closes</td></tr>
+          <tr><td><code>/qvb bgsound</code></td><td>Keep game sound playing when WoW isn't the active window</td></tr>
+          <tr><td><code>/qvb edition &lt;e&gt;</code></td><td>Set your game version for lookups: auto, classic, forever or retail</td></tr>
+          <tr><td><code>/qvb minimap</code></td><td>Show or hide the minimap button</td></tr>
+          <tr><td><code>/qvb cell &lt;1–6&gt;</code></td><td>Make the addon's pixel strip bigger if the app misses messages</td></tr>
+          <tr><td><code>/qvb palette subtle|vivid</code></td><td>Switch the pixel strip between dark and high-contrast colors</td></tr>
+          <tr><td><code>/qvb debug</code></td><td>Show what the addon sends, in chat</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="cache">
+      <h2 class="serif">Saving and sharing audio</h2>
+      <p>Every line the app speaks is saved, so the next time you open that quest it plays instantly, and ElevenLabs lines don't cost credits twice.</p>
+      <p>To share your voiced quests with a friend, choose <strong>Export Voice Cache (.zip)…</strong> from the tray menu, or <strong>Download Voice Cache Bundle</strong> in the dashboard. Your friend uses <strong>Import Voice Cache (.zip)…</strong>. The bundle holds only audio and voice assignments, never your keys or settings.</p>
+    </section>
+
+    <section id="privacy">
+      <h2 class="serif">Your data and keys</h2>
+      <ul>
+        <li>API keys are stored in <strong>Keychain</strong> on macOS or <strong>Credential Manager</strong> on Windows, never in a plain text file, and are sent only to the service they belong to.</li>
+        <li>Quest text goes to ElevenLabs only when ElevenLabs is your voice engine. Questions and fight summaries go to Google only when you use Azeroth Guide or Analyze Fight.</li>
+        <li>Audio, history and settings stay on your computer. Use <strong>Open Data &amp; Config Folder</strong> in the tray menu to see them.</li>
+        <li>The addon never reads game memory. It draws a thin strip of pixels at the top of the screen, and the app reads that strip.</li>
+      </ul>
+    </section>
+
+    <section id="troubleshooting">
+      <h2 class="serif">Troubleshooting</h2>
+      <h3>I don't hear anything</h3>
+      <ul>
+        <li>Choose <strong>Test Voice</strong> in the tray menu. If that's silent, check your computer's output device and volume.</li>
+        <li>If the test works but the game doesn't, make sure the addon is on (<code>/qvb on</code>), WoW is windowed or windowed fullscreen, and you've done <code>/reload</code> since installing.</li>
+        <li>On a Mac, check that Quest Voice is allowed under <strong>Screen &amp; System Audio Recording</strong>, then quit and reopen the app.</li>
+      </ul>
+      <h3>Game sound stops when narration plays</h3>
+      <p>Type <code>/qvb bgsound</code> so WoW keeps its sound on while the app is speaking.</p>
+      <h3>It works on one monitor but not another</h3>
+      <p>Open the dashboard's <strong>Activity &amp; Debug</strong> tab and choose <strong>Diagnose Bridge</strong>. On very large, ultrawide or high-DPI screens, <code>/qvb cell 3</code> or higher, or <code>/qvb palette vivid</code>, usually helps.</p>
+      <figure class="shot" data-shot="troubleshooting-diagnose-bridge.png">
+        <img src="img/troubleshooting-diagnose-bridge.png" alt="Diagnose Bridge results in the Activity and Debug tab">
+        <figcaption>Diagnose Bridge shows whether the app can see the addon's pixel strip.</figcaption>
+      </figure>
+      <h3>The voice sounds robotic</h3>
+      <p>That's the System voice, which is used until the free voices are downloaded. Run <strong>Download Free Voices</strong> from the Getting Started page or the dashboard.</p>
+      <h3>ElevenLabs stopped working</h3>
+      <p>Check that your key is set and that you have credits left. Meanwhile, switch to Local voices from the tray menu.</p>
+      <h3>Lookups are silent</h3>
+      <p>Add a Gemini key from the tray menu, then try again. The Activity &amp; Debug tab shows the error if it still fails.</p>
+      <h3>Still stuck?</h3>
+      <p>In Activity &amp; Debug, choose <strong>Copy Logs</strong> and include them when you ask for help.</p>
+    </section>
+  </main>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="index.html"><span>WoW <b>AI</b>tlas</span></a>
+      <span><a href="docs.html">User guide</a> · Free to use · Bring your own keys</span>
+    </div>
+    <p>WoW AItlas is an independent fan project. It is not affiliated with, endorsed by or sponsored by Blizzard Entertainment. World of Warcraft and Warcraft are trademarks or registered trademarks of Blizzard Entertainment, Inc. ElevenLabs and Google Gemini are trademarks of their respective owners.</p>
+  </div>
+</footer>
+
+<script>
+  // Swap a missing screenshot for its FPO placeholder.
+  document.querySelectorAll("figure.shot img").forEach(img => {
+    const fpo = () => img.closest("figure").classList.add("fpo");
+    if (img.complete && img.naturalWidth === 0) fpo(); else img.addEventListener("error", fpo);
+  });
+  // Highlight the section in view.
+  const links = new Map([...document.querySelectorAll(".toc a")].map(a => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.classList.remove("active"));
+      links.get(e.target.id)?.classList.add("active");
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  document.querySelectorAll(".doc > section[id]").forEach(s => io.observe(s));
+</script>
+</body>
+</html>

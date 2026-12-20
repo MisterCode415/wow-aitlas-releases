@@ -236,3 +236,8 @@ figure.shot.fpo::before {
 }
 figure.shot.small.fpo::before { aspect-ratio: 4 / 3; max-width: 420px; }
 figure.shot.small img { max-width: 420px; }
+
+/* Demo video */
+figure.video { margin: 0; }
+figure.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius); border: 1px solid var(--line); }
+.doc figure.video { margin: 22px 0 28px; }

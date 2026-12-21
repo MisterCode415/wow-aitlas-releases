@@ -241,3 +241,30 @@ figure.shot.small img { max-width: 420px; }
 figure.video { margin: 0; }
 figure.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius); border: 1px solid var(--line); }
 .doc figure.video { margin: 22px 0 28px; }
+
+/* Hero: looping preview of the demo */
+.hero-video { position: relative; display: block; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.45); background: #000; text-decoration: none; }
+.hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.hero-video-label {
+  position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px 8px 10px; border-radius: 999px; font-size: 14px; font-weight: 700;
+  color: #1b1408; background: linear-gradient(180deg, var(--gold-2), var(--gold));
+}
+.hero-video-label svg { width: 18px; height: 18px; }
+.hero-video:hover .hero-video-label { filter: brightness(1.08); }
+
+/* Tour: screenshots beside their story */
+.showcase { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; margin: 0 0 72px; }
+.showcase:last-child { margin-bottom: 0; }
+.showcase.flip > figure, .showcase.flip-narrow > figure { order: 2; }
+.showcase.flip-narrow { grid-template-columns: 1fr 1.25fr; }
+.showcase figure { margin: 0; }
+.showcase figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+.showcase figure.narrow { justify-self: center; max-width: 340px; }
+.showcase h3 { font-size: 28px; line-height: 1.2; margin: 6px 0 14px; }
+.showcase p { color: var(--muted); margin: 0; }
+.kicker { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 900px) {
+  .showcase, .showcase.flip-narrow { grid-template-columns: 1fr; gap: 22px; margin-bottom: 56px; }
+  .showcase.flip > figure, .showcase.flip-narrow > figure { order: 0; }
+}

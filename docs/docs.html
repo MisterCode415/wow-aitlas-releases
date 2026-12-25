@@ -200,7 +200,15 @@
       <h2 class="serif">Azeroth Guide lookups</h2>
       <p>Ask any World of Warcraft question from chat and hear the answer. This needs an <a href="#keys">AI provider</a>: a key for Gemini, OpenAI or Claude, or a free local Ollama model.</p>
       <p>Type <code>/qvb lookup</code> followed by your question, for example <code>/qvb lookup where do I learn cooking?</code>. You can also left-click the minimap button, which opens chat with the command ready.</p>
-      <p>Your zone, faction, level and game version are sent along, so Classic players get Classic answers. If the app guesses your game version wrong, set it with <code>/qvb edition classic</code>, <code>retail</code>, <code>forever</code> or <code>auto</code>.</p>
+      <h3>Ask out loud <span class="tag beta">Experimental</span></h3>
+      <p>Hold a key, ask your question, let go, and hear the answer. Turn it on in the dashboard under <strong>Controls, Vault &amp; Cache</strong>, in the <strong>Spoken Questions</strong> card. The first time, it downloads speech recognition (about 160 MB, English only).</p>
+      <ul>
+        <li>The key is <kbd>F9</kbd> unless you change it. On a Mac you may need <kbd>fn</kbd>+<kbd>F9</kbd>. While the feature is on, WoW doesn't see that key.</li>
+        <li>Start talking after the short blip, which means the microphone is open.</li>
+        <li>The microphone is open only while you hold the key. Your voice is turned into text on your own computer, and the audio is never saved or sent. The text goes to your AI provider like a typed question.</li>
+        <li>Your party in Party Voice doesn't hear the question. Discord and the game's own voice chat still do if your microphone is live there.</li>
+      </ul>
+      <p>Your zone, faction, level, game version and tracked quests are sent along, so Classic players get Classic answers and "where do I go next?" is answered for the quest you're on. Only quests you track are included. If the app guesses your game version wrong, set it with <code>/qvb edition classic</code>, <code>retail</code>, <code>forever</code> or <code>auto</code>.</p>
       <figure class="shot" data-shot="guide-conversation.png">
         <img src="img/guide-conversation.png" alt="Azeroth Guide conversation in the dashboard">
         <figcaption>Every question and answer is saved in the dashboard's Azeroth Guide tab, where you can replay or follow up.</figcaption>
@@ -247,7 +255,7 @@
         <tbody>
           <tr><td><strong>Azeroth Guide</strong></td><td>Ask questions, browse and replay past conversations.</td></tr>
           <tr><td><strong>Combat Logs</strong></td><td>Recorded encounters, their numbers and AI reviews.</td></tr>
-          <tr><td><strong>Controls, Vault &amp; Cache</strong></td><td>Voice engine, ElevenLabs model, volume and speed, API keys, overlay settings and the audio cache.</td></tr>
+          <tr><td><strong>Controls, Vault &amp; Cache</strong></td><td>Voice engine, ElevenLabs model, volume and speed, API keys, Spoken Questions, overlay settings and the audio cache.</td></tr>
           <tr><td><strong>Activity &amp; Debug</strong></td><td>A live log of what the app hears and says, plus <strong>Diagnose Bridge</strong> for troubleshooting.</td></tr>
         </tbody>
       </table></div>
@@ -329,7 +337,8 @@
       <h2 class="serif">Your data and keys</h2>
       <ul>
         <li>API keys are stored in <strong>Keychain</strong> on macOS or <strong>Credential Manager</strong> on Windows, never in a plain text file, and are sent only to the service they belong to.</li>
-        <li>Quest text goes to ElevenLabs only when ElevenLabs is your voice engine. Questions and fight summaries go to the AI provider you picked only when you use Azeroth Guide or Analyze Fight. With Ollama they never leave your computer.</li>
+        <li>Quest text goes to ElevenLabs only when ElevenLabs is your voice engine. Questions, with your character and tracked-quest details, and fight summaries go to the AI provider you picked only when you use Azeroth Guide or Analyze Fight. With Ollama they never leave your computer.</li>
+        <li>With Spoken Questions on, the microphone is open only while you hold the talk key. Your computer turns the audio into text, and it is never saved or sent.</li>
         <li>Audio, history and settings stay on your computer. Use <strong>Open Data &amp; Config Folder</strong> in the tray menu to see them.</li>
         <li>The addon never reads game memory. It draws a thin strip of pixels at the top of the screen, and the app reads that strip.</li>
       </ul>
